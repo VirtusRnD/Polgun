@@ -630,6 +630,14 @@
     "design_slide": "{{name}} Tasarım {{number}}"
   },
   "career": {
+    "details_btn": "Detayları Gör",
+    "detail": {
+      "responsibilities": "Görev ve Sorumluluklar",
+      "qualifications": "Aranan Nitelikler",
+      "benefits": "Sunduklarımız",
+      "apply": "Bu Pozisyona Başvur",
+      "close": "Kapat"
+    },
     "title": "Polgün'de Kariyer",
     "hero_desc": "Su eğlence sektörüne yön veren projelerde yer almak, üretimden tasarıma, Ar-Ge'den saha uygulamalarına uzanan güçlü bir ekibin parçası olmak için bize katılın.",
     "view_jobs": "Açık Pozisyonları Gör",

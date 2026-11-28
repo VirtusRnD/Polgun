@@ -45,6 +45,94 @@ function resolveJobLocalizedField(job, field, lang = 'tr') {
   return typeof val === 'string' ? val : ''
 }
 
+// CMS'te bölümler satır satır tutuluyor; elle yazılmış madde işaretleri temizlenir
+const toItems = (text) =>
+  (text || '').split('\n').map((l) => l.trim().replace(/^[-•*–]\s*/, '')).filter(Boolean)
+
+function JobDetailModal({ job, onClose, onApply }) {
+  const { t } = useTranslation()
+
+  useEffect(() => {
+    const onKey = (e) => { if (e.key === 'Escape') onClose() }
+    window.addEventListener('keydown', onKey)
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.body.style.overflow = prevOverflow
+    }
+  }, [onClose])
+
+  const sections = [
+    { key: 'responsibilities', title: t('career.detail.responsibilities', { defaultValue: 'Görev ve Sorumluluklar' }), items: job.responsibilities },
+    { key: 'qualifications', title: t('career.detail.qualifications', { defaultValue: 'Aranan Nitelikler' }), items: job.qualifications },
+    { key: 'benefits', title: t('career.detail.benefits', { defaultValue: 'Sunduklarımız' }), items: job.benefits },
+  ].filter((sec) => sec.items.length > 0)
+
+  return (
+    <div className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center bg-black/50 p-0 sm:p-6" onClick={onClose}>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="job-detail-title"
+        className="bg-white w-full sm:max-w-2xl max-h-[90vh] flex flex-col rounded-t-3xl sm:rounded-3xl shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-start justify-between gap-4 p-6 border-b border-gray-100">
+          <div>
+            <h2 id="job-detail-title" className="text-2xl font-extrabold text-gray-900">{job.title}</h2>
+            <div className="flex flex-wrap gap-2 mt-2">
+              {[job.location, job.type].filter(Boolean).map((tag) => (
+                <span key={tag} className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-[#22ABE6] border border-blue-100">{tag}</span>
+              ))}
+            </div>
+          </div>
+          <button
+            type="button"
+            autoFocus
+            onClick={onClose}
+            aria-label={t('career.detail.close', { defaultValue: 'Kapat' })}
+            className="shrink-0 w-9 h-9 rounded-full flex items-center justify-center text-gray-500 hover:bg-gray-100 cursor-pointer"
+          >
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div className="overflow-y-auto p-6 space-y-6 text-start">
+          {job.desc && (
+            <p className={`text-sm text-gray-700 leading-relaxed ${sections.length === 0 ? 'whitespace-pre-line' : ''}`}>{job.desc}</p>
+          )}
+          {sections.map((sec) => (
+            <section key={sec.key}>
+              <h3 className="text-sm font-extrabold uppercase tracking-wide text-[#22ABE6] mb-3">{sec.title}</h3>
+              <ul className="space-y-2">
+                {sec.items.map((item, i) => (
+                  <li key={i} className="flex gap-3 text-sm text-gray-700 leading-relaxed">
+                    <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#22ABE6] shrink-0" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+
+        <div className="p-6 border-t border-gray-100 flex justify-end">
+          <button
+            type="button"
+            onClick={() => onApply(job)}
+            className="w-full sm:w-auto px-8 py-3 bg-[#22ABE6] text-white font-semibold text-sm rounded-full hover:bg-[#1a8fc2] transition-colors cursor-pointer"
+          >
+            {t('career.detail.apply', { defaultValue: 'Bu Pozisyona Başvur' })}
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 /* Mock positions retained only as a reference. Live jobs must be created in CMS.
 const POSITIONS = [
   {
@@ -289,6 +377,7 @@ export default function CareerPage() {
 
   // Live positions are managed exclusively in the CMS.
   const [livePositions, setLivePositions] = useState([])
+  const [detailJob, setDetailJob] = useState(null)
   const selectedJobIdRef = useRef(null) // tracks the job_id when user clicks "Başvur"
 
   // Form State
@@ -364,6 +453,9 @@ export default function CareerPage() {
                 ? new Date(job.created_at).toLocaleDateString(i18n.language === 'tr' ? 'tr-TR' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' })
                 : '',
               desc,
+              responsibilities: toItems(resolveJobLocalizedField(job, 'responsibilities', i18n.language)),
+              qualifications: toItems(resolveJobLocalizedField(job, 'qualifications', i18n.language)),
+              benefits: toItems(resolveJobLocalizedField(job, 'benefits', i18n.language)),
               icon: 'default',
             }
           }))
@@ -833,9 +925,16 @@ export default function CareerPage() {
                               {pos.type}
                             </span>
                           </div>
-                          <p className="text-xs text-gray-500 mt-3 font-light leading-relaxed">
+                          <p className="text-sm text-gray-600 mt-3 leading-relaxed line-clamp-2">
                             {pos.desc}
                           </p>
+                          <button
+                            type="button"
+                            onClick={() => setDetailJob(pos)}
+                            className="mt-2 text-sm font-semibold text-[#22ABE6] hover:underline cursor-pointer"
+                          >
+                            {t('career.details_btn', { defaultValue: 'Detayları Gör' })} →
+                          </button>
                         </div>
                       </div>
 
@@ -1340,6 +1439,13 @@ export default function CareerPage() {
         </div>
       </section>
 
+      {detailJob && (
+        <JobDetailModal
+          job={detailJob}
+          onClose={() => setDetailJob(null)}
+          onApply={(job) => { setDetailJob(null); handleApplyToPosition(job) }}
+        />
+      )}
     </main>
   )
 }

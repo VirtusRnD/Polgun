@@ -630,6 +630,14 @@
     "design_slide": "{{name}} 设计 {{number}}"
   },
   "career": {
+    "details_btn": "查看详情",
+    "detail": {
+      "responsibilities": "岗位职责",
+      "qualifications": "任职要求",
+      "benefits": "我们提供",
+      "apply": "申请该职位",
+      "close": "关闭"
+    },
     "title": "在 Polgün 发展职业",
     "hero_desc": "加入我们，参与引领水上娱乐行业的项目，成为从生产到设计、从研发到现场应用的强大团队中的一员。",
     "view_jobs": "查看空缺职位",

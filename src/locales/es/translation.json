@@ -630,6 +630,14 @@
     "design_slide": "{{name}} Diseño {{number}}"
   },
   "career": {
+    "details_btn": "Ver detalles",
+    "detail": {
+      "responsibilities": "Funciones y responsabilidades",
+      "qualifications": "Requisitos",
+      "benefits": "Lo que ofrecemos",
+      "apply": "Postularme a este puesto",
+      "close": "Cerrar"
+    },
     "title": "Empleo en Polgün",
     "hero_desc": "Únase a nosotros para participar en proyectos que marcan el rumbo del sector del entretenimiento acuático y formar parte de un equipo sólido que abarca desde la producción hasta el diseño y desde la I+D hasta las aplicaciones en obra.",
     "view_jobs": "Ver Puestos Vacantes",

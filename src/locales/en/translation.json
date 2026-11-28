@@ -630,6 +630,14 @@
     "design_slide": "{{name}} Design {{number}}"
   },
   "career": {
+    "details_btn": "View Details",
+    "detail": {
+      "responsibilities": "Responsibilities",
+      "qualifications": "Qualifications",
+      "benefits": "What We Offer",
+      "apply": "Apply for This Position",
+      "close": "Close"
+    },
     "title": "Career at Polgün",
     "hero_desc": "Join us to take part in projects shaping the water entertainment industry, and be a part of a strong team spanning from production to design, R&D to field applications.",
     "view_jobs": "View Open Positions",
