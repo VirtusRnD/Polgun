@@ -671,7 +671,7 @@ export default function NewsPage() {
             }
           ` }} />
 
-          <div className="bg-neutral-900 border border-neutral-800 rounded-3xl overflow-hidden max-w-4xl w-full flex flex-col md:flex-row relative max-h-[90vh]">
+          <div className="bg-white border border-gray-200 shadow-2xl rounded-3xl overflow-hidden max-w-4xl w-full flex flex-col md:flex-row relative max-h-[90vh]">
 
             {/* Close Button */}
             <button
@@ -727,17 +727,17 @@ export default function NewsPage() {
             <div className="w-full md:w-1/2 p-8 md:p-10 flex flex-col justify-between overflow-y-auto" style={{ maxHeight: '90vh' }}>
               <div>
                 <div className="flex items-center gap-3 mb-4">
-                  <span className="text-[10px] font-black tracking-widest uppercase px-2.5 py-1 rounded-full bg-white/10 text-white/80">
+                  <span className="text-[10px] font-black tracking-widest uppercase px-2.5 py-1 rounded-full bg-gray-100 text-gray-700">
                     {getLocalizedTag(selectedArticle.tagId)}
                   </span>
-                  <span className="text-xs font-semibold text-neutral-400">
+                  <span className="text-xs font-semibold text-gray-500">
                     {selectedArticle.date}
                   </span>
                 </div>
-                <h3 className="text-xl font-black text-white mb-4 leading-snug">
+                <h3 className="text-xl font-black mb-4 leading-snug" style={{ color: 'var(--th-polgun-antrasit)' }}>
                   {selectedArticle.title}
                 </h3>
-                <p className="text-neutral-300 text-sm leading-relaxed whitespace-pre-line" style={{ color: 'color-mix(in srgb, var(--th-text-muted) 80%, transparent)' }}>
+                <p className="text-gray-700 text-sm leading-relaxed whitespace-pre-line">
                   {selectedArticle.desc}
                 </p>
               </div>
